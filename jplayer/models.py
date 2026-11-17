@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from jplayer.utils import safe_json
 
 
@@ -78,8 +78,8 @@ class Credits(models.Model):
 class Song(models.Model):
     id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=255)
-    artist = models.ForeignKey(Artist, related_name='songs')
-    credits = models.ForeignKey(Credits, related_name='songs', blank=True, null=True)
+    artist = models.ForeignKey(Artist, on_delete=models.CASCADE, related_name='songs')
+    credits = models.ForeignKey(Credits, on_delete=models.CASCADE, related_name='songs', blank=True, null=True)
     mp3_file = models.FileField(upload_to='songs/mp3/')
     ogg_file = models.FileField(upload_to='songs/ogg/', blank=True, null=True)
 
@@ -91,7 +91,7 @@ class Song(models.Model):
 if 'cms' in settings.INSTALLED_APPS:
     from cms.models import CMSPlugin
     class JPlayerIntermediate(CMSPlugin):
-        player = models.ForeignKey(JPlayer, verbose_name=_('JPlayer'))
+        player = models.ForeignKey(JPlayer, on_delete=models.CASCADE, verbose_name=_('JPlayer'))
 
         def __unicode__(self):
             return self.player.name
